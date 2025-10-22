@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Location Sharing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Leaflet CSS for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- Login/Register Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1><i class="fas fa-heart"></i> Personal Location Sharing</h1>
+                    <p>Stay connected with your loved one</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button type="button" onclick="document.getElementById('auth-screen').style.display='none'; document.getElementById('main-screen').style.display='block';" class="btn btn-warning" style="margin-top: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> Emergency Switch
+                    </button>
+                    <button type="button" onclick="console.log('Auth screen:', document.getElementById('auth-screen')); console.log('Main screen:', document.getElementById('main-screen'));" class="btn btn-info" style="margin-top: 10px;">
+                        <i class="fas fa-info-circle"></i> Debug Elements
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="main-screen" class="screen">
+            <header class="app-header">
+                <div class="header-content">
+                    <h1><i class="fas fa-heart"></i> Location Sharing</h1>
+                    <div class="user-info">
+                        <span id="current-user"></span>
+                        <button id="logout-btn" class="btn btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="app-main">
+                <!-- Location Controls -->
+                <div class="location-controls">
+                    <button id="share-location-btn" class="btn btn-primary">
+                        <i class="fas fa-map-marker-alt"></i> Share My Location
+                    </button>
+                    <button id="stop-sharing-btn" class="btn btn-danger" style="display: none;">
+                        <i class="fas fa-stop"></i> Stop Sharing
+                    </button>
+                    <div class="location-status">
+                        <span id="location-status">Location not shared</span>
+                    </div>
+                </div>
+
+                <!-- Map Container -->
+                <div id="map-container">
+                    <div id="map"></div>
+                    <div class="map-overlay">
+                        <div class="map-controls">
+                            <button id="center-map-btn" class="btn btn-secondary">
+                                <i class="fas fa-crosshairs"></i> Center Map
+                            </button>
+                            <button id="toggle-history-btn" class="btn btn-secondary">
+                                <i class="fas fa-history"></i> Show History
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users List -->
+                <div class="users-section">
+                    <h3><i class="fas fa-users"></i> Connected Users</h3>
+                    <div id="users-list"></div>
+                </div>
+
+                <!-- Emergency Section -->
+                <div class="emergency-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Emergency</h3>
+                    <button id="emergency-btn" class="btn btn-emergency">
+                        <i class="fas fa-sos"></i> Emergency Alert
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <!-- Leaflet JS for maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
