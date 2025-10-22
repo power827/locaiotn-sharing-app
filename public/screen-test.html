@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Test</title>
+    <style>
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .screen.active {
+            display: block;
+        }
+        #auth-screen {
+            background: red;
+            color: white;
+        }
+        #main-screen {
+            background: green;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="auth-screen" class="screen active">
+        <h1>Auth Screen (Red)</h1>
+        <button onclick="switchToMain()">Switch to Main Screen</button>
+    </div>
+    
+    <div id="main-screen" class="screen">
+        <h1>Main Screen (Green)</h1>
+        <button onclick="switchToAuth()">Switch to Auth Screen</button>
+    </div>
+
+    <script>
+        function switchToMain() {
+            console.log('Switching to main screen');
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('main-screen').classList.add('active');
+            console.log('Main screen should be visible');
+        }
+        
+        function switchToAuth() {
+            console.log('Switching to auth screen');
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('auth-screen').classList.add('active');
+            console.log('Auth screen should be visible');
+        }
+    </script>
+</body>
+</html>
